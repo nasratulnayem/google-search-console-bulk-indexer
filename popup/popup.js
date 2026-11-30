@@ -306,8 +306,3 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (stored.waitRequest) $('waitRequest').value = stored.waitRequest;
   renderStatus(stored.state || { status: 'idle', logs: [], results: [], urls: [] });
 })();
-
-function getParseurlsRetryDelay(attempt, baseMs = 500) {
-  const step = Math.max(0, Math.min(Number(attempt) || 0, 5));
-  return Math.round(baseMs * Math.pow(1.8, step));
-}
