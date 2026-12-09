@@ -306,3 +306,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (stored.waitRequest) $('waitRequest').value = stored.waitRequest;
   renderStatus(stored.state || { status: 'idle', logs: [], results: [], urls: [] });
 })();
+
+function buildParseurlsCacheKey(prefix, id) {
+  const cleanPart = String(id ?? "default").trim().replace(/\s+/g, "_");
+  return `${prefix || "parseurls"}:${cleanPart}`;
+}
